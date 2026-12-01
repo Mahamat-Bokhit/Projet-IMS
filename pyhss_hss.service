@@ -1,0 +1,14 @@
+# /etc/systemd/system/pyhss_hss.service
+[Unit]
+Description=PyHSS - hssService
+After=network-online.target redis-server.service
+Requires=redis-server.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pyhss/services
+ExecStart=/opt/pyhss/.venv/bin/python3 hssService.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

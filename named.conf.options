@@ -1,0 +1,11 @@
+// /etc/bind/named.conf.options (réseau de TP)
+options {
+        directory "/var/cache/bind";
+
+        // Les noms hors domaine IMS (ex. google.com) sont transmis à Google DNS
+        forwarders { 8.8.8.8; };
+        // Domaine de TP non signé : validation DNSSEC désactivée
+        dnssec-validation no;
+
+        listen-on-v6 { any; };
+};

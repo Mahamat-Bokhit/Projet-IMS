@@ -1,0 +1,18 @@
+# Modifications apportées à /opt/pyhss/config.yaml (4 lignes : 7, 13, 16 et 114)
+# Obtenu avec : diff config.yaml.orig config.yaml
+7c7
+<   bind_ip: ["127.0.0.1"]
+---
+>   bind_ip: ["192.168.1.31"]
+13c13
+<   OriginHost: "hss01"
+---
+>   OriginHost: "hss.ims.mnc001.mcc001.3gppnetwork.org"
+16c16
+<   OriginRealm: "epc.mnc001.mcc001.3gppnetwork.org"
+---
+>   OriginRealm: "ims.mnc001.mcc001.3gppnetwork.org"
+114c114
+<   bind_ip: "127.0.0.1"
+---
+>   bind_ip: "0.0.0.0"

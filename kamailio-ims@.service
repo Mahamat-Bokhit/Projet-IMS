@@ -1,0 +1,18 @@
+# /etc/systemd/system/kamailio-ims@.service
+# Unité modèle : kamailio-ims@icscf, kamailio-ims@scscf, kamailio-ims@pcscf
+[Unit]
+Description=Kamailio IMS %i
+After=network-online.target mariadb.service named.service redis-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kamailio
+Group=kamailio
+# Recrée /run/kamailio_%i à chaque démarrage (/run est en mémoire)
+RuntimeDirectory=kamailio_%i
+ExecStart=/usr/local/sbin/kamailio -DD -E -f /etc/kamailio_%i/kamailio.cfg -P /run/kamailio_%i/kamailio_%i.pid
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

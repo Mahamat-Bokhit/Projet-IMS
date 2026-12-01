@@ -1,0 +1,8 @@
+# Fichiers produits par les tests / sauvegardes
+*.pcap
+*_messages.log
+*_errors.log
+*.orig
+*.bak
+hss.db
+.venv/

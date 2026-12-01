@@ -1,0 +1,13 @@
+# /etc/netplan/99-ims.yaml  (droits 600 : chmod 600 /etc/netplan/*.yaml)
+# Adresse fixe de la VM (VirtualBox, mode accès par pont)
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses: [192.168.1.31/24]
+      routes:
+        - to: default
+          via: 192.168.1.1
+      nameservers:
+        addresses: [8.8.8.8]

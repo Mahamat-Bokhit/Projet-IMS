@@ -1,0 +1,13 @@
+# Modification de /etc/rtpengine/rtpengine.conf (section [rtpengine])
+# Obtenu avec : diff rtpengine.conf.orig rtpengine.conf
+15c15
+< interface = any
+---
+> interface = 192.168.1.31
+#
+# Valeurs utilisées :
+#   interface  = 192.168.1.31
+#   listen-ng  = localhost:2223   (équivalent à 127.0.0.1:2223, laissé tel quel)
+#   port-min   = 30000
+#   port-max   = 40000
+# Mode userspace (module noyau xt_RTPENGINE absent : "KERNEL FORWARDING DISABLED")
